@@ -33,14 +33,14 @@ int main(){
         }
         else commande[n] = '\0';
         pid=fork();
-        if(pid !=0){
-            wait(&status);
-        }
-
-        else{
+        if(pid ==0){
             execlp(commande,commande,(char*) NULL);
             exit(EXIT_FAILURE);
-            perror("Command not found");
+            
+            
+        }
+        else{
+           wait(&status);
         }
             
         
