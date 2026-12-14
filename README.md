@@ -12,10 +12,18 @@ Mise en place d'une boucle infinie while(1) affichant le prompt et lisant l'entr
 
 ## Question 2 :
 
-**Lecture et nettoyage de la commande :** La valeur de retour n de read() indique le nombre d'octets lus. Comme read() conserve le retour à la ligne ('\n') et n'ajoute pas de caractère de fin de chaîne, nous remplaçons '\n' par '\0' pour obtenir un nom de commande valide.
+La valeur de retour n de read() indique le nombre d'octets lus. Comme read() conserve le retour à la ligne ('\n') et n'ajoute pas de caractère de fin de chaîne, nous remplaçons '\n' par '\0' pour obtenir un nom de commande valide.
 
-**Création d'un processus fils (fork) :** Le shell se duplique afin que l'exécution de la commande n'écrase pas le micro-shell lui-même.
+Le shell se duplique afin que l'exécution de la commande n'écrase pas le micro-shell lui-même.
 
-**Exécution (execlp) :** Dans le processus fils (pid == 0), execlp(command, command, (char *) NULL) remplace l'image du processus par l'exécutable recherché dans le PATH. En cas d'échec (commande inconnue), le fils se termine immédiatement avec exit(EXIT_FAILURE).
+Dans le processus fils (pid == 0), execlp(command, command, (char *) NULL) remplace l'image du processus par l'exécutable recherché dans le PATH. En cas d'échec (commande inconnue), le fils se termine immédiatement avec exit(EXIT_FAILURE).
 
-**Synchronisation (wait) :** Dans le processus père, wait(&status) bloque le micro-shell jusqu'à la fin du processus fils, ce qui garantit un affichage ordonné avant le retour au prompt et évite la création de processus zombis.
+Dans le processus père, wait(&status) bloque le micro-shell jusqu'à la fin du processus fils, ce qui garantit un affichage ordonné avant le retour au prompt et évite la création de processus zombis.
+
+## Question 3 :
+
+Lors d'un <ctrl>+d, l'appel système read() renvoie 0 (fin de fichier). On teste n == 0  après read() pour éviter d'accéder à commande[-1].
+
+Un test (n == 0 || strncmp(...) == 0) permet de détecter aussi bien <ctrl>+d que la commande exit que nous avions déjà fait lors de la question 1.
+
+Avant le return EXIT_SUCCESS;, le shell affiche Bye bye... sur STDOUT_FILENO avec write().
