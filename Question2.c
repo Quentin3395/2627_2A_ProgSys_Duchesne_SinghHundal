@@ -10,7 +10,7 @@
 
 int main(void) {
     char commande[BUFSIZE];
-    const char msg[] = "Bienvenue dans le microshell:\n Pour quitter, tapez 'exit' \n: ";
+    const char msg[] = "Bienvenue dans le Shell ENSEA:\n Pour quitter, tapez 'exit' \n: ";
     const char prompt[] = "enseash>";
     pid_t pid;
     int status;
