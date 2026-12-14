@@ -7,6 +7,7 @@
 
 #define BUFSIZE 128
 #define EXIT_CMD "exit"
+#define END_MSG "Bye bye\n"
 
 int main(void) {
     char commande[BUFSIZE];
@@ -23,12 +24,16 @@ int main(void) {
 
         n = read(STDIN_FILENO, commande, sizeof(commande)-1);
 
-        if (strncmp(commande, EXIT_CMD, sizeof(EXIT_CMD)-1) == 0) {
+        if (strncmp(commande, EXIT_CMD, sizeof(EXIT_CMD)-1) == 0 || n==0) {
+            write(STDOUT_FILENO, END_MSG, sizeof(END_MSG)-1);
             break;
         }
+        
         if (commande[n - 1] == '\n') {
             commande[n - 1] = '\0';
-        } else {
+        } 
+        
+        else {
             commande[n] = '\0';
         }
 
