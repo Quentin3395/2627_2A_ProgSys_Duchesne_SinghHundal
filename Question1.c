@@ -5,18 +5,19 @@
 #include <stdio.h>
 #include <unistd.h>
 
-
+#define BUFSIZE 128
+#define EXIT_CMD "exit"
 
 int main(){
-    char commande[100];
+    char commande[BUFSIZE];
     const char msg[]="Bienvenue dans le microshell:\n Pour quitter, tapez 'exit' \n: ";
     const char prompt[]="enseash>";
-    write(1, msg , sizeof(msg)-1);
+    write(STDOUT_FILENO, msg , sizeof(msg)-1);
     while(1){
-        write(1, prompt , sizeof(prompt)-1);
-        read(0,commande, sizeof(commande));
-    if  (strncmp(commande,"exit",4)== 0){
-        // Process the command
+        write(STDOUT_FILENO, prompt , sizeof(prompt)-1);
+        read(STDIN_FILENO,commande, sizeof(commande));
+    if  (strncmp(commande,EXIT_CMD,sizeof(EXIT_CMD)-1)== 0){
+
             break;
         }
     }
