@@ -34,10 +34,11 @@ int main(void) {
 
         pid = fork();
         if (pid == 0) {
+            // Child process has began
             execlp(commande, commande, (char *) NULL);
-            exit(EXIT_FAILURE);
+            exit(EXIT_FAILURE);// will be executed only if execlp fails execute
         } else {
-            wait(&status);
+            wait(&status);//Parent process is waiting for the child to finish
         }
     }
 
