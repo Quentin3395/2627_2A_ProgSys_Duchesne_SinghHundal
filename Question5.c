@@ -10,6 +10,9 @@
 #define EXIT_CMD "exit"
 #define END_MSG "Bye bye\n"
 
+
+                
+
 int main(void) {
     char commande[BUFSIZE];
     const char msg[] = "Bienvenue dans le Shell ENSEA:\n Pour quitter, tapez 'exit' \n: ";
@@ -24,35 +27,29 @@ int main(void) {
     write(STDOUT_FILENO, msg, sizeof(msg)-1);
 
     while (1) {
-
-
         write(STDOUT_FILENO, prompt, strnlen(prompt, BUFSIZE));
-        
-
         n = read(STDIN_FILENO, commande, sizeof(commande)-1);
-
         if (strncmp(commande, EXIT_CMD, sizeof(EXIT_CMD)-1) == 0 || n==0) {
             write(STDOUT_FILENO, END_MSG, sizeof(END_MSG)-1);
             break;
         }
-        
         if (commande[n - 1] == '\n') {
             commande[n - 1] = '\0';
         } 
-        
         else {
             commande[n] = '\0';
         }
-        clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &start);
+        
+        clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &start);// start of the function in order to compute time_elapsed
            
         pid = fork();
         if (pid == 0) {
              execlp(commande, commande, (char *) NULL);
-            
             exit(EXIT_FAILURE);
         } else {
             wait(&status);
             clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &end) ;
+            
             if (WIFEXITED(status)){
                 double time_elapsed = (end.tv_nsec - start.tv_nsec) / 1.0e6;
                 snprintf(prompt, BUFSIZE, "enseash [exit:%d|%f ms] %% ", WEXITSTATUS(status),time_elapsed);
