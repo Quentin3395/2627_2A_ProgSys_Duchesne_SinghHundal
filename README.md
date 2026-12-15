@@ -2,7 +2,7 @@
 
 Binôme : Quentin DUCHESNE -- Arshdeep SINGH HUNDAL
 
-Utilisation de l'IA : utilisation de Gemini en mode apprentissage si besoin, afin d'obtenir des explications plutôt que du code tout fait (notamment pour la question 6).
+Utilisation de l'IA : utilisation de Gemini en mode "apprentissage" si besoin, afin d'obtenir des explications plutôt que du code tout fait (notamment pour la question 6).
 
 ## Question 1 :
 
