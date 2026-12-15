@@ -25,7 +25,7 @@ int main(void) {
         n = read(STDIN_FILENO, commande, sizeof(commande)-1);
 
         if (strncmp(commande, EXIT_CMD, sizeof(EXIT_CMD)-1) == 0 || n==0) {// if the user write exit or enter CTRL+D which is equivalent to n==0
-            write(STDOUT_FILENO, END_MSG, sizeof(END_MSG)-1);// when exiting we afficher a message
+            write(STDOUT_FILENO, END_MSG, sizeof(END_MSG)-1);// when exiting we display a message
             break;
         }
         
