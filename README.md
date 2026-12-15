@@ -38,9 +38,16 @@ Dans le processus père, après wait(&status), on analyse la variable status à 
 - WIFEXITED(status) vérifie si le processus fils s'est terminé normalement, WEXITSTATUS(status) permet de récupérer le code de retour et de mettre à jour le prompt via snprintf() au format enseash [exit:code] % .
 - WIFSIGNALED(status) vérifie si le processus fils a été interrompu par un signal, WTERMSIG(status) récupère le numéro du signal pour formater le prompt sous la forme enseash [sign:signal] % .
 
+
 ## Question 5 :
-Pour mesurer le temps écoulé lors d'une execution d'une commande on utilise la librairie time et on déclare 2instanciations,s de de la structure timespec. Le début de la mesure de time_elapsed commence à partir de la creation du process et la fin lorsque le fils est tué.Le calcul se fait grâce au attribut tv_nsec(
-struct timespec {
-    time_t tv_sec;   
-    time_t tv_nsec;}
+
+Pour mesurer le temps d'exécution d'une commande, on inclut l'en-tête <time.h> et on déclare deux variables de type struct timespec (start et end), qui stockent chacune un nombre de secondes (tv_sec) et de nanosecondes (tv_nsec).
+
+On relève l'horloge avec clock_gettime(CLOCK_MONOTONIC, &start) juste avant la création du processus fils (fork()), puis clock_gettime(CLOCK_MONOTONIC, &end) dès le retour de wait(&status) dans le processus père (lorsque le fils se termine, normalement ou par un signal).
+
+Pour obtenir la durée écoulée en millisecondes sans erreur lorsqu'une commande dépasse une seconde, on combine les deux champs de la structure :
+
+$$\text{elapsed\_ms} = (\text{end.tv\_sec} - \text{start.tv\_sec}) \times 1000 + \frac{\text{end.tv\_nsec} - \text{start.tv\_nsec}}{10^6}$$
+
+Enfin, on met à jour snprintf() pour intégrer cette durée dans le prompt sous la forme enseash [exit:0|10ms] %  ou enseash [sign:9|5ms] % .
 
