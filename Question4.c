@@ -12,7 +12,7 @@
 int main(void) {
     char commande[BUFSIZE];
     const char msg[] = "Bienvenue dans le Shell ENSEA:\n Pour quitter, tapez 'exit' \n: ";
-    char prompt[BUFSIZE] = "enseash>";
+    char prompt[BUFSIZE] = "enseash>"; //buffer instead of const char so we can modify the prompt
     pid_t pid;
     int status;
     ssize_t n;
@@ -22,7 +22,7 @@ int main(void) {
 
     while (1) {
 
-        write(STDOUT_FILENO, prompt, strnlen(prompt, BUFSIZE));
+        write(STDOUT_FILENO, prompt, strnlen(prompt, BUFSIZE)); //use strnlen because the prompt length changes now
         
 
         n = read(STDIN_FILENO, commande, sizeof(commande)-1);
@@ -46,11 +46,11 @@ int main(void) {
             exit(EXIT_FAILURE);
         } else {
             wait(&status);
-            if (WIFEXITED(status)){
-                snprintf(prompt, BUFSIZE, "enseash [exit:%d] %% ", WEXITSTATUS(status));
+            if (WIFEXITED(status)){ //check if the child process ended normally
+                snprintf(prompt, BUFSIZE, "enseash [exit:%d] %% ", WEXITSTATUS(status)); // update prompt with the exit code
 
-                }else if (WIFSIGNALED(status)){
-                    snprintf(prompt, BUFSIZE, "enseash [sign:%d] %% ", WTERMSIG(status));
+                }else if (WIFSIGNALED(status)){ // check if the child process was killed by a signal
+                    snprintf(prompt, BUFSIZE, "enseash [sign:%d] %% ", WTERMSIG(status)); //update prompt with the signal number
 
             }
         }
