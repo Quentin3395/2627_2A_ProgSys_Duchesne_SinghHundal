@@ -10,17 +10,17 @@
 #define EXIT_CMD "exit"
 #define END_MSG "Bye bye\n"
 
-
+// split the command string into an array of arguments
 void comple_comm(char *commande, char ** args) {
    int i = 0;
 
-    char *token = strtok(commande, " ");// token is a pointer that contains x content of commande and 
-    while (token != NULL && i<BUFSIZE-1) {
+    char *token = strtok(commande, " ");// get the first word of commande separated by spaces
+    while (token != NULL && i<BUFSIZE-1) { //store each argument in args until there is no more word
         args[i] = token;
         i++;
-        token = strtok(NULL, " ");
+        token = strtok(NULL, " "); //get the next argument
     }
-    args[i] = NULL;
+    args[i] = NULL; //execvp needs NULL at the end of the array
 }
 
 
@@ -60,15 +60,15 @@ int main() {
         }
 
         comple_comm(commande, args);
-        if (args[0] == NULL) {
+        if (args[0] == NULL) { //if user only pressed enter, skip and show prompt again
             continue;
         }
         clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &start);
            
         pid = fork();
         if (pid == 0) {
-             //execlp(commande, commande,"-l" (char *) NULL);
-            execvp(args[0], args);
+            
+            execvp(args[0], args); //execute the command with its arguments
             exit(EXIT_FAILURE);
         } else {
             wait(&status);
