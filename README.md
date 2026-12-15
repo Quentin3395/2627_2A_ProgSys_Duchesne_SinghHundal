@@ -53,3 +53,10 @@ elapsed_ms = (end.tv_sec - start.tv_sec) * 1000 + (end.tv_nsec - start.tv_nsec) 
 
 Enfin, on met à jour snprintf() pour intégrer cette durée dans le prompt sous la forme enseash [exit:0|10ms] %  ou enseash [sign:9|5ms] % .
 
+## Question 6 :
+Pour gérer les commandes avec plusieurs arguments (comme ls -l), on crée la fonction comple_comm() qui découpe la chaîne commande à chaque espace (" ") grâce à strtok().
+
+Les différents mots extraits sont stockés dans le tableau de pointeurs args, terminé par NULL afin de respecter le format attendu par exec. Si aucun mot n'est saisi (args[0] == NULL), on passe directement à l'itération suivante avec continue.
+
+Dans le processus fils (pid == 0), on remplace execlp() par execvp(args[0], args).
+
