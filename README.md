@@ -24,7 +24,7 @@ Dans le processus père, wait(&status) bloque le micro-shell jusqu'à la fin du 
 
 Lors d'un <ctrl>+d, l'appel système read() renvoie 0 (fin de fichier). On teste n == 0  après read() pour éviter d'accéder à commande[-1].
 
-Un test (n == 0 || strncmp(...) == 0) permet de détecter aussi bien ctrl+d que la commande exit que nous avions déjà fait lors de la question 1.
+Un test (n == 0 || strncmp(...) == 0) permet de détecter aussi bien "ctrl+d" que la commande exit que nous avions déjà fait lors de la question 1.
 
 Avant le return EXIT_SUCCESS;, le shell affiche Bye bye... sur STDOUT_FILENO avec write().
 
