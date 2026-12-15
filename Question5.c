@@ -21,7 +21,7 @@ int main(void) {
     int status;
     ssize_t n;
     char * end_status;
-    struct timespec start, end;
+    struct timespec start, end; //structures to store start and end time
     double time_elapsed;
 
     write(STDOUT_FILENO, msg, sizeof(msg)-1);
@@ -48,11 +48,11 @@ int main(void) {
             exit(EXIT_FAILURE);
         } else {
             wait(&status);
-            clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &end) ;
+            clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &end) ; //get the end time when the child finishes
             
             if (WIFEXITED(status)){
-                double time_elapsed = (end.tv_nsec - start.tv_nsec) / 1.0e6;
-                snprintf(prompt, BUFSIZE, "enseash [exit:%d|%f ms] %% ", WEXITSTATUS(status),time_elapsed);
+                double time_elapsed = (end.tv_nsec - start.tv_nsec) / 1.0e6; //convert elapsed time to milliseconds
+                snprintf(prompt, BUFSIZE, "enseash [exit:%d|%f ms] %% ", WEXITSTATUS(status),time_elapsed); // add execution time to the prompt
 
 
                 }else if (WIFSIGNALED(status)){
