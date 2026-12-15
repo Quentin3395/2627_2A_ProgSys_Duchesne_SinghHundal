@@ -1,6 +1,6 @@
 # TP_EnseaSH
 
-Binôme : Quentin Duchesne & [Prénom Nom de ta binôme]
+Binôme : Quentin DUCHESNE -- Arshdeep SINGH HUNDAL
 
 ## Question 1
 
@@ -27,3 +27,10 @@ Lors d'un <ctrl>+d, l'appel système read() renvoie 0 (fin de fichier). On teste
 Un test (n == 0 || strncmp(...) == 0) permet de détecter aussi bien <ctrl>+d que la commande exit que nous avions déjà fait lors de la question 1.
 
 Avant le return EXIT_SUCCESS;, le shell affiche Bye bye... sur STDOUT_FILENO avec write().
+
+## Question 5 :
+Pour mesurer le temps écoulé lors d'une execution d'une commande on utilise la librairie time et on déclare 2instanciations,s de de la structure timespec. Le début de la mesure de time_elapsed commence à partir de la creation du process et la fin lorsque le fils est tué. Le calcul se fait grâce au attribut tv_nsec(
+struct timespec {
+    time_t tv_sec;   
+    time_t tv_nsec;}
+
