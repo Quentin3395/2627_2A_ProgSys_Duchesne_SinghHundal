@@ -47,7 +47,7 @@ On relève l'horloge avec clock_gettime(CLOCK_MONOTONIC, &start) juste avant la 
 
 Pour obtenir la durée écoulée en millisecondes sans erreur lorsqu'une commande dépasse une seconde, on combine les deux champs de la structure :
 
-$$\text{elapsed\_ms} = (\text{end.tv\_sec} - \text{start.tv\_sec}) \times 1000 + \frac{\text{end.tv\_nsec} - \text{start.tv\_nsec}}{10^6}$$
+elapsed_ms = (end.tv_sec - start.tv_sec) * 1000 + (end.tv_nsec - start.tv_nsec) / 1000000
 
 Enfin, on met à jour snprintf() pour intégrer cette durée dans le prompt sous la forme enseash [exit:0|10ms] %  ou enseash [sign:9|5ms] % .
 
