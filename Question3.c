@@ -24,12 +24,12 @@ int main(void) {
 
         n = read(STDIN_FILENO, commande, sizeof(commande)-1);
 
-        if (strncmp(commande, EXIT_CMD, sizeof(EXIT_CMD)-1) == 0 || n==0) {
-            write(STDOUT_FILENO, END_MSG, sizeof(END_MSG)-1);
+        if (strncmp(commande, EXIT_CMD, sizeof(EXIT_CMD)-1) == 0 || n==0) {// if the user write exit or enter CTRL+D which is equivalent to n==0
+            write(STDOUT_FILENO, END_MSG, sizeof(END_MSG)-1);// when exiting we afficher a message
             break;
         }
         
-        if (commande[n - 1] == '\n') {
+        if (commande[n - 1] == '\n') {//Replace the  character ('\n') with '\0' to form a valid C string
             commande[n - 1] = '\0';
         } 
         
@@ -39,10 +39,11 @@ int main(void) {
 
         pid = fork();
         if (pid == 0) {
+            // Child process has began
             execlp(commande, commande, (char *) NULL);
             exit(EXIT_FAILURE);
         } else {
-            wait(&status);
+            wait(&status);//Parent process is waiting for the child to finish
         }
     }
 
