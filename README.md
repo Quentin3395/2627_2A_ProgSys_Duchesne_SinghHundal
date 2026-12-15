@@ -2,6 +2,8 @@
 
 Binôme : Quentin DUCHESNE -- Arshdeep SINGH HUNDAL
 
+Utilisation de l'IA : utilisation de Gemini en mode apprentissage si besoin, afin d'obtenir des explications plutôt que du code tout fait (notamment pour la question 6).
+
 ## Question 1
 
 On utilise l’appel système write() sur le descripteur 1 (STDOUT_FILENO, sortie standard) pour afficher le message d'accueil une seule fois avant d'entrer dans la boucle while.
