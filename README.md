@@ -16,7 +16,7 @@ Mise en place d'une boucle infinie while(1) affichant le prompt et lisant l'entr
 
 La valeur de retour n de read() indique le nombre d'octets lus. Comme read() conserve le retour à la ligne ('\n') et n'ajoute pas de caractère de fin de chaîne, on remplace '\n' par '\0' pour obtenir un nom de commande valide.
 
-Le shell se duplique donc que l'exécution de la commande n'écrase pas le micro-shell lui-même.
+Le shell se duplique avec fork() afin que que l'exécution de la commande n'écrase pas le micro-shell lui-même.
 
 Dans le processus fils (pid == 0), execlp(command, command, (char *) NULL) remplace l'image du processus par l'exécutable recherché dans le PATH. En cas d'échec (commande inconnue), le fils se termine immédiatement avec exit(EXIT_FAILURE).
 
@@ -26,9 +26,9 @@ Dans le processus père, wait(&status) bloque le micro-shell jusqu'à la fin du 
 
 Lors d'un <ctrl>+d, l'appel système read() renvoie 0 (fin de fichier). On teste n == 0  après read() pour éviter d'accéder à commande[-1].
 
-Un test (n == 0 || strncmp(...) == 0) permet de détecter aussi bien "ctrl+d" que la commande exit que nous avions déjà fait lors de la question 1.
+Un test (strncmp(...) == 0 || n == 0) permet de détecter aussi bien "ctrl+d" que la commande exit que nous avions déjà fait lors de la question 1.
 
-Avant le return EXIT_SUCCESS;, le shell affiche "Bye bye..." sur STDOUT_FILENO avec write().
+Avant le return EXIT_SUCCESS;, le shell affiche "Bye bye" sur STDOUT_FILENO avec write().
 
 ## Question 4 :
 
@@ -45,13 +45,13 @@ Dans le processus père, après wait(&status), on analyse la variable status à 
 
 Pour mesurer le temps d'exécution d'une commande, on inclut l'en-tête <time.h> et on déclare deux variables de type struct timespec (start et end), qui stockent chacune un nombre de secondes (tv_sec) et de nanosecondes (tv_nsec).
 
-On relève l'horloge avec clock_gettime(CLOCK_MONOTONIC, &start) juste avant la création du processus fils (fork()), puis clock_gettime(CLOCK_MONOTONIC, &end) dès le retour de wait(&status) dans le processus père (lorsque le fils se termine, normalement ou par un signal).
+On relève l'horloge avec clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &start) juste avant la création du processus fils (fork()), puis clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &end) dès le retour de wait(&status) dans le processus père (lorsque le fils se termine).
 
-Pour obtenir la durée écoulée en millisecondes sans erreur lorsqu'une commande dépasse une seconde, on combine les deux champs de la structure :
+Pour obtenir la durée écoulée en millisecondes dans le cas d'une sortie normale (WIFEXITED), on calcule la différence des nanosecondes :
 
-elapsed_ms = (end.tv_sec - start.tv_sec) * 1000 + (end.tv_nsec - start.tv_nsec) / 1000000
+time_elapsed = (end.tv_nsec - start.tv_nsec) / 1.0e6
 
-Enfin, on met à jour snprintf() pour intégrer cette durée dans le prompt sous la forme enseash [exit:0|10ms] %  ou enseash [sign:9|5ms] % .
+Enfin, on met à jour snprintf() pour intégrer cette durée dans le prompt sous la forme enseash [exit:0|0.123000 ms] % (le format pour un signal reste enseash [sign:9] %).
 
 ## Question 6 :
 Pour gérer les commandes avec plusieurs arguments (comme ls -l), on crée la fonction comple_comm() qui découpe la chaîne commande à chaque espace (" ") grâce à strtok().
